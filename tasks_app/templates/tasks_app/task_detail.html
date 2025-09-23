@@ -1,0 +1,51 @@
+{# tasks_app/templates/tasks_app/task_detail.html #}
+{% extends 'base.html' %}
+
+{% block title %}Task: {{ task.abr_task }} - Calendar Task Notifier{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header text-center">
+            <h3>Task Details: {{ task.abr_task }}</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Department:</strong> {{ task.department.name }}</p>
+                    <p><strong>Full Task Name:</strong> {{ task.full_task_name }}</p>
+                    <p><strong>Description:</strong> {{ task.description|default:"N/A" }}</p>
+                    <p><strong>Owner(s):</strong> 
+                        {% for owner in task.owner.all %}
+                            {{ owner.get_full_name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            N/A
+                        {% endfor %}
+                    </p>
+                    <p><strong>Priority:</strong> {{ task.get_priority_level_display }}</p>
+                    <p><strong>Status:</strong> {{ task.get_status_display }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Start Date:</strong> {{ task.start_date|date:"Y-m-d"|default:"N/A" }}</p>
+                    <p><strong>End Date:</strong> {{ task.end_date|date:"Y-m-d"|default:"N/A" }}</p>
+                    <p><strong>Frequency:</strong> {{ task.get_frequency_display|default:"N/A" }}</p>
+                    <p><strong>Milestone:</strong> {{ task.milestone|default:"N/A" }}</p>
+                    <p><strong>Deliverable:</strong> {{ task.deliverable|default:"N/A" }}</p>
+                    <p><strong>Associated File/Link:</strong> 
+                        {% if task.associated_file_link %}
+                            <a href="{{ task.associated_file_link }}" target="_blank">View File/Link</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+            {# Link back to the department dashboard using the department's name #}
+            <a href="{% url 'tasks_app:department_dashboard' department_name_param=task.department.name %}" class="btn btn-secondary">Back to Department Dashboard</a>
+            {# Add other action buttons here, e.g., Edit Task #}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Reminder: {{ task.abr_task }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { width: 80%; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9; }
+        h2 { color: #0056b3; }
+        .task-details { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+        .task-details p { margin: 5px 0; }
+        .task-details strong { display: inline-block; width: 120px; }
+        /* Ensure these match the internal values from your models.py if used in class names */
+        .priority-critical { color: #dc3545; font-weight: bold; } /* Red (danger) */
+        .priority-high { color: #ffc107; font-weight: bold; }    /* Yellow/Orange (warning) */
+        .priority-medium { color: #007bff; }                     /* Blue (info/primary) */
+        .priority-low { color: #6c757d; }                        /* Gray (secondary) */
+        .footer { margin-top: 30px; font-size: 0.9em; color: #777; border-top: 1px solid #eee; padding-top: 10px; }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: #ffffff !important; /* Important for links in emails */
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hello {{ user.first_name|default:user.username }},</h2>
+        <p>This is a friendly reminder about an upcoming task:</p>
+
+        <div class="task-details">
+            <p><strong>ABR Task:</strong> {{ task.abr_task }}</p>
+            <p><strong>Department:</strong> {{ task.department.name|default:"N/A" }}</p> {# Add default for department name #}
+            <p><strong>Priority:</strong>
+                {# Use internal values for comparison, but display value for text #}
+                {% if task.priority_level == 'critical' %}
+                    <span class="priority-critical">{{ task.get_priority_level_display }}</span>
+                {% elif task.priority_level == 'high' %}
+                    <span class="priority-high">{{ task.get_priority_level_display }}</span>
+                {% elif task.priority_level == 'medium' %}
+                    <span class="priority-medium">{{ task.get_priority_level_display }}</span>
+                {% else %} {# Assuming 'low' or any other fallback #}
+                    <span class="priority-low">{{ task.get_priority_level_display }}</span>
+                {% endif %}
+            </p>
+            <p><strong>Status:</strong> {{ task.get_status_display }}</p> {# Use get_status_display #}
+            <p><strong>Start Date:</strong> {{ task.start_date|date:"F j, Y"|default:"N/A" }}</p>
+            <p><strong>End Date (Deadline):</strong> {{ task.end_date|date:"F j, Y"|default:"N/A" }}</p>
+            {% if task.milestone %}<p><strong>Milestone:</strong> {{ task.milestone }}</p>{% endif %}
+            {% if task.deliverable %}<p><strong>Deliverable:</strong> {{ task.deliverable }}</p>{% endif %}
+            {% if task.notes %}<p><strong>Notes:</strong> {{ task.notes }}</p>{% endif %}
+        </div>
+
+        <p>Please log in to the Task Notifier system to view and update your tasks:</p>
+        <p><a href="{{ site_url }}{% url 'login' %}" class="button">Go to Task Notifier</a></p>
+
+        <div class="footer">
+            <p>This is an automated notification. Please do not reply to this email.</p>
+            <p>You can manage your notification preferences <a href="{{ site_url }}{% url 'tasks_app:notification_settings' %}">here</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

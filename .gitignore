@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python/
+env/
+venv/
+*.env
+.idea/
+.vscode/
+*.log
+local_settings.py
+
+# Django specific
+db.sqlite3
+/media
+/static
+/static_root # If using collectstatic
+
+# Google API Key (CRITICAL: DO NOT COMMIT THIS!)
+service-account-key.json

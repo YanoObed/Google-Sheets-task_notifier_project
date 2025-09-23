@@ -1,0 +1,32 @@
+{% extends 'tasks_app/base.html' %}
+
+{% block title %}Notification Settings{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Notification Settings for {{ user.get_full_name|default:user.username }}</h1>
+    <p class="lead">Manage your email notification preferences for upcoming tasks.</p>
+    <hr>
+
+    <div class="card shadow-sm p-4">
+        {% if not has_email %}
+            <div class="alert alert-warning" role="alert">
+                <strong>Warning:</strong> You currently do not have an email address associated with your account. Please update your profile in the Django admin to receive email notifications.
+            </div>
+        {% else %}
+            <p>Your current notification email: <strong>{{ current_user_email }}</strong></p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-check mb-3">
+                {{ form.receive_notifications.errors }}
+                {{ form.receive_notifications }}
+                <label class="form-check-label" for="{{ form.receive_notifications.id_for_label }}">
+                    {{ form.receive_notifications.label }}
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Save Settings</button>
+            <a href="{% url 'tasks_app:home' %}" class="btn btn-secondary mt-3 ml-2">Back to Home</a>
+        </form>
+    </div>
+{% endblock %}

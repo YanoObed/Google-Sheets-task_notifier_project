@@ -1,0 +1,38 @@
+{# tasks_app/templates/tasks_app/dashboard_overview.html #}
+{% extends 'base.html' %}
+{% load static %}
+{# Optional: Add any other template tags you use, like webpush_notifications, widget_tweaks, crispy_forms_tags #}
+
+{% block title %}Department Overview - Calendar Task Notifier{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Department Dashboards Overview</h2>
+
+    <div class="row">
+        {% for department in departments %}
+        <div class="col-md-4 mb-4"> {# Use Bootstrap columns for a grid layout #}
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    {# Display a default name if department.name is empty or None #}
+                    <h5 class="card-title">{{ department.name|default:"[Unnamed Department]" }}</h5>
+                    <p class="card-text text-muted">{{ department.description|default:"No description available." }}</p>
+
+                    {# IMPORTANT: Only generate the URL if department.name is not empty #}
+                    {% if department.name %}
+                        <a href="{% url 'tasks_app:department_dashboard' department_name_param=department.name %}"
+                           class="btn btn-primary mt-3">View Dashboard</a>
+                    {% else %}
+                        <span class="text-danger">Dashboard N/A (Missing Name)</span> {# Informative message #}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No departments found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}
